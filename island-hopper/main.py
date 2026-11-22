@@ -1,4 +1,4 @@
-
+import analysis as an
 import data_loader as dl
 import graph as gr
 import routing as rt
@@ -53,3 +53,20 @@ if farthest is not None:
     print("Country:", G.nodes[farthest]["country"])
 else:
     print("No reachable airport found")
+print("\n--- Route Validation ---")
+
+print("BFS valid:", an.validate_route(G, shortest, 1500))
+print("Dijkstra valid:", an.validate_route(G, fastest, 1500))
+
+print("\n--- BFS Flight Details ---")
+
+for flight in an.route_details(G, shortest):
+    print(flight)
+
+print("\n--- Dijkstra Flight Details ---")
+
+for flight in an.route_details(G, fastest):
+    print(flight)
+
+print("\n--- Route Comparison ---")
+print(an.compare_routes(G, shortest, fastest).to_string(index=False))
