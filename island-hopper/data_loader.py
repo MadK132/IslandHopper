@@ -1,7 +1,7 @@
 import pandas as pd
 
 def preprocess(path):
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, keep_default_na=False, na_values=[""])
 
     df = df[df["type"].isin([
             "large_airport",

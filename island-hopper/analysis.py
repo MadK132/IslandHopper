@@ -48,7 +48,7 @@ def route_details(G, route, customs_hours=2):
     return details
 
 
-def compare_routes(G, shortest, fastest):
+def compare_routes(G, shortest, fastest, customs_hours=2):
     """Compare BFS and Dijkstra route statistics."""
     results = []
 
@@ -59,7 +59,7 @@ def compare_routes(G, shortest, fastest):
         if route is None:
             continue
 
-        stats = route_statistics(G, route)
+        stats = route_statistics(G, route, customs_hours=customs_hours)
 
         results.append({
             "Algorithm": algorithm,
