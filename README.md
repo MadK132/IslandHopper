@@ -2,7 +2,7 @@
 
 Is it true that an aircraft with the range of 1,500 km will actually be able to travel from Milan Malpensa to Sydney? Island Hopper compares two routes between the same airports. Breadth-first search (BFS) finds the fewest intermediate stops. Dijkstra's algorithm finds the shortest total travel time, including refuelling and customs. A separate search finds the farthest airport reachable from the departure point with up to 10 intermediate stops.
 
-Our program uses airport coordinates and country codes available from [data/airports.csv](data/airports.csv). It connects medium and large airports whose great circle distance is less than the range of aircraft. Default setting for our code takes the speed of the aircraft to be 500 km/h and time for refueling and customs clearance at each airport to be one hour. [OurAirports dataset](https://ourairports.com/data/)
+Our program uses airport coordinates and country codes available from [data/airports.csv](data/airports.csv). By default, two medium or large airports are connected if the great-circle distance between them is at most 1,500 km. The plane flies at 500 km/h. Refuelling takes one hour at each intermediate stop, and customs adds two hours when a flight lands in a different country from the one it departed from. [OurAirports dataset](https://ourairports.com/data/)
 
 ## Set up
 
